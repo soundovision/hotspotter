@@ -56,6 +56,11 @@
       <!-- version/date/sizes: the latest PUBLIC release (github.com/soundovision/hotspotter/releases). Hand-synced here; the script at the bottom refreshes them from the GitHub API when it can. -->
       <p class="dl-ver micro">Version <span data-rel="version">1.0.3</span> · <span data-rel="date">25 November 2026</span></p>
 
+      <div class="dl-send">
+        <button type="button" class="btn btn-lg dl-phone" data-share>Send to my computer</button>
+        <p class="dl-phone dl-send-note">On your phone? Hot Spotter runs on Mac and Windows. Send yourself the link and download it on your computer.</p>
+      </div>
+
       <ul class="dl-list">
         <li class="dl-row" data-asset="_universal.dmg">
           <svg class="dl-os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.2zM13.9 5.1c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
@@ -132,6 +137,21 @@
       document.querySelector('[data-rel="date"]').textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
     })
     .catch(function () {});
+})();
+
+// A phone can't run the app: "Send to my computer" opens the share sheet
+// (AirDrop, Messages, Mail to yourself) with this page's link.
+(function () {
+  var url = "https://hotspotter.studio/download.html";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
+    b.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: "Hot Spotter for Mac and Windows", url: url }).catch(function () {});
+      } else {
+        location.href = "mailto:?subject=" + encodeURIComponent("Hot Spotter download") + "&body=" + encodeURIComponent(url);
+      }
+    });
+  });
 })();
 </script>
 

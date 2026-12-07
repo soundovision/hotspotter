@@ -939,3 +939,10 @@ button.btn { cursor: pointer; }
   line-height: 1.15;
   letter-spacing: -.018em;
 }
+
+/* Download page on phones: send the link to a computer */
+@media (hover: none) and (pointer: coarse) {
+  .dl-send { margin-top: 1.75rem; }
+  .dl-send .btn.dl-phone { display: flex !important; width: 100%; }
+  .dl-send-note { margin-top: .75rem; font-size: .95rem; }
+}
