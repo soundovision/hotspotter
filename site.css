@@ -21,8 +21,8 @@
   --ok:      #4db87b;
   --danger:  #d84b40;
 
-  --sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Overused Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --wrap: 1140px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
@@ -34,16 +34,16 @@
 
 /* --- Fonts ---------------------------------------------------------------- */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("fonts/SpaceGrotesk-var.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Overused Grotesk";
+  src: url("fonts/OverusedGrotesk-VF.woff2") format("woff2");
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Space Mono";
-  src: url("fonts/SpaceMono-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Fragment Mono";
+  src: url("fonts/FragmentMono-Regular.woff2") format("woff2");
+  font-weight: 400 700; /* its only weight: covering bold means no browser-made bold */
   font-style: normal;
   font-display: swap;
 }
@@ -78,9 +78,9 @@ h1, h2, h3 {
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.03; letter-spacing: -.028em; }
-h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -.022em; }
-h3 { font-size: clamp(1.15rem, 1.55vw, 1.45rem); line-height: 1.25; letter-spacing: -.012em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.03; letter-spacing: -.015em; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -.01em; }
+h3 { font-size: clamp(1.15rem, 1.55vw, 1.45rem); line-height: 1.25; letter-spacing: 0; }
 p  { margin: 0; }
 
 a { color: var(--acc); }
@@ -770,7 +770,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* --- Legal pages (privacy.html) -------------------------------------------- */
 .legal .wrap { max-width: 44rem; }
-.legal h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.022em; margin-top: 1rem; }
+.legal h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.01em; margin-top: 1rem; }
 .legal .legal-date { color: var(--faint); margin-top: 1rem; }
 .legal .lede { margin-top: 1.75rem; max-width: none; }
 .legal h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin-top: 3rem; }
@@ -790,7 +790,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 .dl-tile { position: sticky; top: calc(var(--head-h) + 2rem); }
 .dl-copy .eyebrow + h1 { margin-top: 1rem; }
-.dl-copy h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; }
+.dl-copy h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; }
 .dl-ver { margin-top: .75rem; color: var(--faint); }
 .dl-list {
   list-style: none;
