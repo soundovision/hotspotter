@@ -994,7 +994,8 @@ button.btn { cursor: pointer; }
 .offer-safe { list-style: none; padding: 0; margin-bottom: 0; color: var(--fg); font-size: .92rem; }
 .offer-safe li { display: flex; gap: .45rem; }
 .offer-safe li + li { margin-top: .35rem; }
-.offer-safe li::before { content: "\2713"; color: var(--ok); font-weight: 700; }
+.offer-safe li::before { content: "\2713"; color: var(--ok); font-weight: 700; flex: none; width: 1em; } /* one mark column: the text lines up after a check or an X */
+.offer-safe li.no::before { content: "\2717"; color: var(--danger); } /* the ballot X, the check's pair (owner 2026-12-07) */
 
 
 /* Feature titles (Loudness & Tone … Spots to Improve) a size up */
