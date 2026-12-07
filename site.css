@@ -90,17 +90,17 @@ a { color: var(--acc); }
 /* --- Typographic primitives ----------------------------------------------- */
 .micro {
   font-family: var(--mono);
-  font-size: .75rem;
+  font-size: .8125rem;  /* 13px, was 12 with .1em tracking (owner 2026-12-07: easier to read) */
   line-height: 1.6;
-  letter-spacing: .1em;
+  letter-spacing: .06em;
 }
 
 .eyebrow,
 .kicker {
   font-family: var(--mono);
-  font-size: .75rem;
+  font-size: .8125rem;
   line-height: 1.5;
-  letter-spacing: .2em;
+  letter-spacing: .14em;
   color: var(--faint);
 }
 .eyebrow::before,
@@ -244,8 +244,8 @@ section[id], details[id], #main, .legal h2[id] { scroll-margin-top: calc(var(--h
 }
 .ver {
   font-family: var(--mono);
-  font-size: .75rem;
-  letter-spacing: .08em;
+  font-size: .8125rem;
+  letter-spacing: .05em;
   color: var(--faint);
   padding: .1rem .4rem;
   border: 1px solid var(--line);
@@ -627,6 +627,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 .sec-download { text-align: center; }
 .sec-download .eyebrow + h2 { margin-top: 1rem; }
+.sec-download h2 { position: relative; } /* paints over the button's rising glow */
+.sec-download .offer-safe { width: fit-content; margin: 1.75rem auto 0; text-align: left; }
 .dl-line {
   max-width: 54ch;
   margin: 1.25rem auto 0;
@@ -703,7 +705,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   /* keep section nav on phones; the header Download goes (the hero button is right below) */
   .head-nav { gap: 1rem; }
   .head-nav .btn-sm { display: none; }
-  .navlink { font-size: .75rem; white-space: nowrap; }
+  .navlink { font-size: .8125rem; white-space: nowrap; }
   .wordmark .ver { display: none; }
   .ribbon-legend {
     grid-template-columns: 1fr;
@@ -836,15 +838,49 @@ html:has(.lightbox[open]) { overflow: hidden; }
   --bg:      #0a0c11;   /* near-black (was #12151d) */
   --strip:   #07080c;
   --fg:      #f0f1f4;   /* 17:1 */
-  --fg2:     #b3b8c7;   /* body text 9.9:1 (was 5.7:1) */
-  --faint:   #a8afc6;
+  --fg2:     #c8ccd8;   /* body text 12.2:1 (was 9.9:1, owner 2026-12-07) */
+  --faint:   #babfd1;   /* small print 10.7:1 (was 8.95:1) */
   --hot:     #f0973c;   /* the app's "running hot" orange: the one action color */
   --hot-ink: #1a0e04;   /* 8.3:1 on --hot */
 }
 h1, h2 { font-weight: 700; }
 h1 { font-size: clamp(2.15rem, 3.6vw, 3.1rem); line-height: 1.06; }
-.t-hot { color: var(--loud); }
 .t-quiet { color: var(--quiet); }
+
+/* The hero's "hot" smoulders: "Emberglow" from Colorion Text Effects
+   (github.com/ckissi/colorion-text-effects, MIT). Reduced motion keeps the glow, still.
+   The glow sits behind the line above instead of tinting its letters.
+   flame.js lights it once after load (its canvas is placed in the h1). */
+.hero h1 { isolation: isolate; position: relative; }
+.t-hot {
+  position: relative;
+  z-index: -1;
+  color: #ffd9a0;
+  text-shadow:
+    0 -2px 6px  #ffab40,
+    0 -6px 14px #ff6d00,
+    0 -12px 28px #dd2c00,
+    0 -20px 44px rgba(213, 0, 0, .55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-hot { animation: fx-ember 1.7s ease-in-out infinite alternate; }
+}
+@keyframes fx-ember {
+  0% {
+    text-shadow:
+      0 -2px 6px  #ffab40,
+      0 -6px 14px #ff6d00,
+      0 -12px 28px #dd2c00,
+      0 -20px 44px rgba(213, 0, 0, .55);
+  }
+  100% {
+    text-shadow:
+      0 -3px 8px  #ffc46b,
+      0 -9px 20px #ff8f1f,
+      0 -18px 38px #ff3d00,
+      0 -30px 60px rgba(213, 0, 0, .8);
+  }
+}
 
 .btn {
   border-color: var(--hot);
@@ -859,9 +895,39 @@ h1 { font-size: clamp(2.15rem, 3.6vw, 3.1rem); line-height: 1.06; }
 button.btn { cursor: pointer; }
 .btn-lg { min-height: 54px; font-size: 1.0625rem; border-radius: 10px; }
 
+/* The big download buttons smoulder with the hero "hot"'s glow, as a box-shadow,
+   at 85% of its strength, rising half as far (owner, 2026-12-07). */
+.btn-lg {
+  box-shadow:
+    0 -1px 6px  rgba(255, 171, 64, .85),
+    0 -3px 14px rgba(255, 109, 0, .85),
+    0 -6px 28px rgba(221, 44, 0, .85),
+    0 -10px 44px rgba(213, 0, 0, .47);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-lg { animation: fx-ember-box 1.7s ease-in-out infinite alternate; }
+}
+@keyframes fx-ember-box {
+  0% {
+    box-shadow:
+      0 -1px 6px  rgba(255, 171, 64, .85),
+      0 -3px 14px rgba(255, 109, 0, .85),
+      0 -6px 28px rgba(221, 44, 0, .85),
+      0 -10px 44px rgba(213, 0, 0, .47);
+  }
+  100% {
+    box-shadow:
+      0 -1.5px 8px  rgba(255, 196, 107, .85),
+      0 -4.5px 20px rgba(255, 143, 31, .85),
+      0 -9px 38px rgba(255, 61, 0, .85),
+      0 -15px 60px rgba(213, 0, 0, .68);
+  }
+}
+
 /* Hero offer card */
 @media (min-width: 901px) { .hero { grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); } }
 .hero-copy .offer { margin-top: 2rem; }
+.hero .lede { position: relative; z-index: 1; } /* its text stays over the button's rising glow */
 .offer {
   max-width: 28rem;
   padding: 1.1rem;
@@ -871,9 +937,7 @@ button.btn { cursor: pointer; }
 }
 .offer > * + * { margin-top: .85rem; }
 .offer .btn { display: flex; width: 100%; }
-.offer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; color: var(--fg2); }
-.offer-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; color: var(--acc); }
-.offer-head b { color: var(--fg); font-size: 1.6rem; line-height: 1; }
+.offer > .btn { margin-top: 0; } /* the card opens with its button (only one shows per device) */
 .offer-note { font-size: .9rem; line-height: 1.45; }
 .offer-fine { font-family: var(--sans); font-size: .85rem; letter-spacing: 0; }
 .hero-copy .cred { margin-top: 1.25rem; max-width: 28rem; font-size: .95rem; }
@@ -927,9 +991,11 @@ button.btn { cursor: pointer; }
 /* the features continue after the palettes */
 .sec-features-2 { border-top: 1px solid var(--line); }
 
-/* Privacy promise beside the button */
-.offer-safe { color: var(--fg); font-size: .92rem; }
-.offer-safe::before { content: "\2713"; margin-right: .45rem; color: var(--ok); font-weight: 700; }
+/* The offer's checklist, under the button */
+.offer-safe { list-style: none; padding: 0; margin-bottom: 0; color: var(--fg); font-size: .92rem; }
+.offer-safe li { display: flex; gap: .45rem; }
+.offer-safe li + li { margin-top: .35rem; }
+.offer-safe li::before { content: "\2713"; color: var(--ok); font-weight: 700; }
 
 
 /* Feature titles (Loudness & Tone … Spots to Improve) a size up */
