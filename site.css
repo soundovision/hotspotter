@@ -493,7 +493,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   justify-content: space-between;
   align-items: center;
   gap: .75rem 1.5rem;
-  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 .pal-chips, .pal-theme { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pal-chip {
@@ -576,7 +576,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 /* --- FAQ ------------------------------------------------------------------- */
-.sec-faq { border-top: 1px solid var(--line); }
 .faq-grid {
   display: grid;
   grid-template-columns: 4fr 8fr;
