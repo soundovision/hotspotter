@@ -1,6 +1,6 @@
 # Hot Spotter — Downloads
 
-Downloads for [Hot Spotter](https://github.com/soundovision), the album
+Downloads for [Hot Spotter](https://hotspotter.studio), the album
 loudness checker for producers and musicians. The app auto-updates from the
 releases here; first-time users: grab the `.dmg` from the latest release,
 drag Hot Spotter to Applications, and you're set. This repository hosts
