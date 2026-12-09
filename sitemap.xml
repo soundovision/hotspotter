@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hotspotter.studio/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://hotspotter.studio/download.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://hotspotter.studio/album-loudness/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://hotspotter.studio/batch-lufs-analyzer/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://hotspotter.studio/compare/youlean-loudness-meter/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://hotspotter.studio/privacy.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://hotspotter.studio/eula.html</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://hotspotter.studio/releases.html</loc><lastmod>2026-11-25</lastmod></url>

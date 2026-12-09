@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Loud Should Each Song on an Album Be? | Hot Spotter</title>
+<meta name="description" content="Not the same LUFS: the same feel. How to keep loudness consistent across an album or EP, what Spotify does to it, and how to spot the track that jumps out.">
+<link rel="canonical" href="https://hotspotter.studio/album-loudness/">
+<meta name="theme-color" content="#0a0c11">
+<!-- This page lives in a subfolder, so every URL here is root-absolute. -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/app-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hot Spotter">
+<meta property="og:title" content="How loud should each song on an album be?">
+<meta property="og:description" content="Not the same number: the same feel. How to keep an album&#x27;s loudness consistent, and spot the track that jumps out.">
+<meta property="og:url" content="https://hotspotter.studio/album-loudness/">
+<meta property="og:image" content="https://hotspotter.studio/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hot Spotter app showing an album's loudness-tinted waveforms and per-track LUFS readings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How loud should each song on an album be?">
+<meta name="twitter:description" content="Not the same number: the same feel. How to keep an album&#x27;s loudness consistent, and spot the track that jumps out.">
+<link rel="preload" href="/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/FragmentMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://hotspotter.studio/album-loudness/#page",
+      "url": "https://hotspotter.studio/album-loudness/",
+      "name": "How loud should each song on an album be?",
+      "description": "Not the same LUFS: the same feel. How to keep loudness consistent across an album or EP, what Spotify does to it, and how to spot the track that jumps out.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://hotspotter.studio/#website"
+      },
+      "about": {
+        "@id": "https://hotspotter.studio/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://hotspotter.studio/album-loudness/#crumbs"
+      },
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hotspotter.studio/album-loudness/#crumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hot Spotter",
+          "item": "https://hotspotter.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Album loudness",
+          "item": "https://hotspotter.studio/album-loudness/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- FAQPage: must mirror the visible #faq questions and answers word for word.
+     Check: node site/tools/faq-jsonld-check.mjs site/album-loudness/index.html -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://hotspotter.studio/album-loudness/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should every song on an album be the same LUFS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Matching every track to one number can flatten a record: a quiet song should still feel quieter than the single. Aim for tracks that sit together, and let the ones meant to stand out stand out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my tracks need to hit −14 LUFS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. −14 LUFS is a playback normalization number, not a mastering order. When someone plays your album in order, Spotify moves the whole album by one amount, so how your tracks sit next to each other matters more than any single number. If you do want a fixed number, click the album average in Hot Spotter and type a target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about EPs, mixtapes and singles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An EP or mixtape is a short album, so the same check applies. Releasing singles one at a time? Scan the series together, so each new single sits right next to the last one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check my album's loudness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drop the album folder on Hot Spotter. Every track shows up against the album's average, with the ones that run hot or quiet flagged. Your first 20 tracks are free."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="wordmark" href="/">
+      <img src="/img/app-icon.png" alt="" width="24" height="24" decoding="async">
+      <span class="wordmark-name">Hot Spotter</span>
+    </a>
+    <nav class="head-nav" aria-label="Primary">
+      <a class="navlink" href="/#features">Features</a>
+      <a class="navlink" href="#faq">FAQ</a>
+      <a class="btn btn-sm" href="/download.html">Free Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero-wrap">
+    <section class="hero wrap" aria-labelledby="hero-h">
+      <div class="hero-copy">
+        <nav class="crumbs micro rise rise-1" aria-label="Breadcrumb">
+          <ol><li><a href="/">Hot Spotter</a></li><li aria-current="page">Album loudness</li></ol>
+        </nav>
+        <h1 id="hero-h" class="rise rise-2">How loud should each song on an album&nbsp;be?</h1>
+        <p class="lede rise rise-3">Not the same number. The same feel. A ballad can sit under the singles on purpose. What listeners notice is the track that jumps out of nowhere, or the intro so quiet they skip it.</p>
+        <div class="offer rise rise-4">
+          <a class="btn btn-lg dl-desktop" href="/download.html">Free Download</a>
+          <button type="button" class="btn btn-lg dl-phone" data-share>Send to my computer</button>
+          <p class="offer-note dl-phone">Hot Spotter runs on Mac and Windows. Send yourself the link.</p>
+          <ul class="offer-safe">
+            <li>Scan up to 20 tracks for free</li>
+            <li>Update your mix and re&#8209;scan unlimited times</li>
+            <li>Analysis stays on your machine</li>
+            <li class="no">No subscriptions, cloud, or AI</li>
+          </ul>
+          <p class="micro fine offer-fine"><span class="dl-desktop">Available for Mac &amp; Windows · </span>$5 for 20 more scans, <span class="nw">Unlimited for $19.</span></p>
+        </div>
+        <p class="cred rise rise-5">Built by <a href="/#who-made-this">DJ Cutman</a>, a producer and mastering engineer with over 2,000 credits.</p>
+      </div>
+
+      <figure class="frame hero-shot rise rise-shot">
+          <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <video class="clip" src="/clips/slider-fingerprint.mp4" poster="/clips/slider-fingerprint.webp" width="1300" height="782" muted loop playsinline preload="none" aria-label="On a lo-fi album, the leniency slider moves toward Strict: every track is within ±1.0 dB, but near the Strict end nine tracks are flagged. Back at the default, every track is in range again."></video>
+          <figcaption class="micro">A lo-fi album: every track within ±1 dB of the average.</figcaption>
+        </figure>
+    </section>
+  </div>
+
+  <section id="streaming" class="sec sec-lp" aria-labelledby="streaming-h">
+    <div class="wrap">
+      <div class="row row-split">
+        <div class="row-text">
+          <p class="kicker">ON STREAMING</p>
+          <h2 id="streaming-h">Spotify turns your album up or down as one piece</h2>
+          <p>When someone plays your album in order, Spotify applies one volume change to the whole thing, so the differences between your tracks survive. In shuffle and playlists, it adjusts each track on its own.</p>
+          <p>So the gaps you leave between tracks are the ones listeners hear. Make sure they're the ones you meant.</p>
+        </div>
+        <figure class="row-text pull">
+          <blockquote cite="https://support.spotify.com/artists/article/loudness-normalization/">
+            <p>“We normalize an entire album at the same time, so gain compensation doesn't change between tracks. This means the softer tracks are as soft as you intend them to be.”</p>
+          </blockquote>
+          <figcaption class="micro">Spotify for Artists, <a href="https://support.spotify.com/artists/article/loudness-normalization/" rel="noopener">Loudness normalization</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" class="sec sec-lp" aria-labelledby="check-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">HOW TO CHECK YOURS</p>
+        <h2 id="check-h">Check your album in three steps</h2>
+      </div>
+      <figure class="frame">
+          <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <video class="clip" src="/clips/02-slider-sweep.mp4" poster="/clips/02-slider-sweep.webp" width="1040" height="326" muted loop playsinline preload="none" aria-label="The leniency slider sweeping toward Relaxed and back: each track&#x27;s dot on the loudness fingerprint turns blue, green or orange, and the pills count the tracks that run loud or quiet."></video>
+        </figure>
+      <ol class="howto">
+        <li><div><h3>Drop the album folder</h3><p>Every track is measured against the album's own average. No target to pick first.</p></div></li>
+        <li><div><h3>Spot the outliers</h3><p>Tracks that drift past the band get flagged as running hot or quiet, and the tinted waveform shows which sections do it. The default band is ±1 dB: slide toward Relaxed for a dynamic record, toward Strict for lo-fi or ambient.</p></div></li>
+        <li><div><h3>Fix, bounce, re-scan</h3><p>Change the mix, bounce it to the same file name, and hit Refresh Analysis. Re-scans are free, and History shows what changed.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exceptions" class="sec sec-lp" aria-labelledby="exceptions-h">
+    <div class="wrap">
+      <div class="row row-mr">
+        <figure class="frame media">
+          <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <video class="clip" src="/clips/03-exclude.mp4" poster="/clips/03-exclude.webp" width="1200" height="616" muted loop playsinline preload="none" aria-label="The Overview with Exclude turned on: Sinnoh Pokemon League, the album&#x27;s loudest track, is excluded. Its row grays out, the album average moves from −23.0 to −23.5 LUFS, and eight alerts drop to four."></video>
+        </figure>
+        <div class="row-text">
+          <p class="kicker">WHEN DIFFERENT IS RIGHT</p>
+          <h2 id="exceptions-h">Not every track should match</h2>
+          <dl class="facts">
+            <dt>Intros &amp; interludes</dt>
+            <dd>Quiet on purpose? Exclude them from the average so they don't pull it down.</dd>
+            <dt>Long intros &amp; outros</dt>
+            <dd>Trim them out of the readings, then A/B the trimmed readings against the full track.</dd>
+            <dt>The ballad</dt>
+            <dd>If it's meant to sit lower, let it. A flag is a question, not an order.</dd>
+            <dt>Genre</dt>
+            <dd>Lo-fi, ambient, acoustic and classical albums tend to want tight consistency. In jazz, EDM and rock, decide which tracks should hit hardest.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trim" class="sec sec-lp" aria-labelledby="trim-h">
+    <div class="wrap">
+      <div class="row row-ml">
+        <figure class="frame media">
+          <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <video class="clip" src="/clips/09-trim-click.mp4" poster="/clips/09-trim-click.webp" width="1140" height="620" muted loop playsinline preload="none" aria-label="Trim is clicked and handles appear on a track&#x27;s waveform. The In handle is dragged past the quiet intro, and the readings above re-analyze to cover only the part between the handles."></video>
+          <figcaption class="micro">Trim: everything outside the handles is left out of the readings.</figcaption>
+        </figure>
+        <div class="row-text">
+          <p class="kicker">TRIM</p>
+          <h2 id="trim-h">Trim the Fat</h2>
+          <p>Use Trim to instantly focus the readings on the core of your song, instead of editing and re-exporting a track with a long intro or outro. Then A/B the trimmed versions against the full tracks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec sec-faq sec-lp" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div class="sec-head faq-head">
+        <h2 id="faq-h">Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span>Should every song on an album be the same LUFS?</span></summary>
+          <p>No. Matching every track to one number can flatten a record: a quiet song should still feel quieter than the single. Aim for tracks that sit together, and let the ones meant to stand out stand out.</p>
+        </details>
+        <details>
+          <summary><span>Do my tracks need to hit −14 LUFS?</span></summary>
+          <p>No. −14 LUFS is a playback normalization number, not a mastering order. When someone plays your album in order, Spotify moves the whole album by one amount, so how your tracks sit next to each other matters more than any single number.</p>
+          <p>If you do want a fixed number, click the album average in Hot Spotter and type a target.</p>
+        </details>
+        <details>
+          <summary><span>What about EPs, mixtapes and singles?</span></summary>
+          <p>An EP or mixtape is a short album, so the same check applies. Releasing singles one at a time? Scan the series together, so each new single sits right next to the last one.</p>
+        </details>
+        <details>
+          <summary><span>How do I check my album's loudness?</span></summary>
+          <p>Drop the album folder on Hot Spotter. Every track shows up against the album's average, with the ones that run hot or quiet flagged. Your first 20 tracks are free.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="sec sec-download" aria-labelledby="download-h">
+    <div class="wrap">
+      <p class="eyebrow">DOWNLOAD HOT SPOTTER</p>
+      <h2 id="download-h">See how your album sits.</h2>
+      <p class="cta-row">
+        <a class="btn btn-lg dl-desktop" href="/download.html">Free Download</a>
+        <button type="button" class="btn btn-lg dl-phone" data-share>Send to my computer</button>
+      </p>
+      <ul class="offer-safe">
+        <li>Scan up to 20 tracks for free</li>
+        <li>Update your mix and re&#8209;scan unlimited times</li>
+        <li>Analysis stays on your machine</li>
+        <li class="no">No subscriptions, cloud, or AI</li>
+      </ul>
+      <p class="dl-line">Need more? Add 20 tracks for $5, or go Unlimited for $19 once.</p>
+      <p class="micro fine">macOS 13 Ventura or later (Apple Silicon and Intel), or Windows 10 or 11.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p class="foot-mark">
+      <img src="/img/app-icon.png" alt="" width="20" height="20" loading="lazy" decoding="async">
+    Hot Spotter · Nail your music's loudness &amp; spectrum.</p>
+    <p class="micro foot-meta">
+      <span>© 2026 Sound-O-Vision</span>
+      <span aria-hidden="true">·</span>
+      <a href="/download.html">Download Hot Spotter</a>
+      <span aria-hidden="true">·</span>
+      <a href="/releases.html">Release notes</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy.html">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/eula.html">License</a>
+    </p>
+    <nav class="micro foot-meta foot-more" aria-label="Guides">
+      <a href="/album-loudness/" aria-current="page">How loud should each song be?</a>
+      <span aria-hidden="true">·</span>
+      <a href="/batch-lufs-analyzer/">Batch LUFS analyzer</a>
+      <span aria-hidden="true">·</span>
+      <a href="/compare/youlean-loudness-meter/">Hot Spotter vs Youlean</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar">
+  <p class="sbar-txt"><b>Free · 20 tracks</b><span>$19 for unlimited</span></p>
+  <a class="btn btn-sm dl-desktop" href="/download.html">Free Download</a>
+  <button type="button" class="btn btn-sm dl-phone" data-share>Send to my computer</button>
+</div>
+
+<script defer src="/analytics.js"></script>
+<script>
+// Clips play only while on screen, and never under Reduce Motion (the poster
+// stays instead). No autoplay attribute: it would download every clip at page load.
+(function () {
+  var clips = Array.prototype.slice.call(document.querySelectorAll("video.clip"));
+  if (!clips.length || !("IntersectionObserver" in window)) return;
+  var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  function reduced() { return !!(mq && mq.matches); }
+  function play(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {}); // iOS Low Power Mode refuses: the poster stays
+  }
+  function rest() { clips.forEach(function (v) { v.pause(); }); }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.inView = e.isIntersecting;
+      if (e.isIntersecting && !reduced()) play(e.target); else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  clips.forEach(function (v) {
+    // Safari drops the poster a beat before the first frame paints; with the
+    // poster as the background too, that beat shows the poster, not a blank box.
+    v.style.background = "var(--strip) url(" + v.getAttribute("poster") + ") 0 0 / 100% 100% no-repeat";
+    io.observe(v);
+  });
+  if (reduced()) rest();
+  if (mq) {
+    var change = function () {
+      if (reduced()) rest();
+      else clips.forEach(function (v) { if (v.inView) play(v); });
+    };
+    if (mq.addEventListener) mq.addEventListener("change", change);
+    else if (mq.addListener) mq.addListener(change);
+  }
+})();
+
+// A phone can't run the app, so "Send to my computer" opens the share sheet
+// (AirDrop, Messages, Mail to yourself) with the download page's link.
+(function () {
+  var url = "https://hotspotter.studio/download.html";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share]"), function (b) {
+    b.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: "Hot Spotter for Mac and Windows", url: url }).catch(function () {});
+      } else {
+        location.href = "mailto:?subject=" + encodeURIComponent("Hot Spotter download") + "&body=" + encodeURIComponent(url);
+      }
+    });
+  });
+
+  // The bottom bar shows once the hero offer has scrolled away, and hides at the closing band.
+  var bar = document.getElementById("sbar");
+  var offer = document.querySelector(".hero .offer");
+  var band = document.getElementById("download");
+  if (!bar || !offer || !band || !("IntersectionObserver" in window)) return;
+  var seen = { offer: true, band: false };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target === offer ? "offer" : "band"] = e.isIntersecting; });
+    bar.classList.toggle("show", !seen.offer && !seen.band);
+  });
+  io.observe(offer);
+  io.observe(band);
+})();
+</script>
+
+</body>
+</html>

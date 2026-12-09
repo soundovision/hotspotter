@@ -1011,3 +1011,184 @@ button.btn { cursor: pointer; }
   .dl-send .btn.dl-phone { display: flex !important; width: 100%; }
   .dl-send-note { margin-top: .75rem; font-size: .95rem; }
 }
+
+
+/* ==========================================================================
+   2026-12-09 landing pages (album loudness, batch LUFS, vs EXPOSE 2) and the
+   homepage's "How it compares". Same instrument vocabulary as the rest:
+   hairline rows, mono labels, the strip for code. Pages in subfolders link
+   /site.css, so the font url()s above still resolve from the root.
+   ========================================================================== */
+
+/* Breadcrumb, in the eyebrow's place */
+.crumbs { color: var(--faint); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .6rem; list-style: none; margin: 0; padding: 0; }
+.crumbs li + li::before { content: "/"; margin-inline-end: .6rem; color: var(--faint); opacity: .55; }
+.crumbs a { color: var(--faint); text-decoration: none; border-bottom: 1px solid var(--line); }
+.crumbs a:hover { color: var(--acc); border-bottom-color: var(--acc); }
+
+/* A landing-page section: a hairline over each one, like Pricing */
+.sec-lp { border-top: 1px solid var(--line); }
+.sec-lp .lede { max-width: 60ch; }
+.lp-note { margin-top: clamp(1.75rem, 3vw, 2.5rem); max-width: 62ch; color: var(--fg); }
+
+/* Ledger: hairline rows of label · text · link (homepage "How it compares") */
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ledger > li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: baseline;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.ledger-k,
+.facts dt {
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ledger-v { color: var(--fg2); }
+.ledger-go { justify-self: end; text-align: right; }
+
+/* Facts: a stacked spec list (label over text) for narrow columns */
+.facts { margin: 0; }
+.facts dd { margin: .3rem 0 0; color: var(--fg2); }
+.facts dd + dt { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.row-text .facts { margin-top: 1.5rem; }
+
+/* Comparison table: Hot Spotter's column in full white, the other in body grey */
+.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; }
+/* Fixed layout takes its widths from the header row: both product columns the same */
+.cmp thead td { width: 24%; }
+.cmp thead th { width: 38%; }
+.cmp th, .cmp td {
+  padding: 1.05rem 1.5rem 1.05rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.cmp thead th {
+  padding-top: 0;
+  color: var(--fg);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  border-bottom-color: var(--divider);
+}
+.cmp thead th.us { box-shadow: inset 0 -2px 0 var(--hot); }
+.cmp tbody th {
+  width: 24%;
+  font-family: var(--mono);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 1.25rem;
+}
+.cmp td { width: 38%; color: var(--fg2); }
+.cmp td.us { color: var(--fg); }
+.cmp-src { margin-top: 1.5rem; max-width: 80ch; }
+
+/* Lists in the "which one" columns */
+.plain { list-style: none; margin: 1rem 0 0; padding: 0; }
+.plain li { position: relative; padding-left: 1.25rem; }
+.plain li + li { margin-top: .6rem; }
+.plain li::before { content: "\2013"; position: absolute; left: 0; color: var(--faint); }
+
+/* A quoted source */
+.pull { margin: 0; }
+.pull blockquote { margin: 0; }
+.pull blockquote p {
+  color: var(--fg);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+.pull figcaption { margin-top: 1rem; color: var(--faint); }
+
+/* Code */
+.code {
+  margin: 1rem 0 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: var(--strip);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+/* Numbered how-to steps (no clip per step) */
+.howto { list-style: none; margin: 0; padding: 0; counter-reset: howto; border-top: 1px solid var(--line); }
+.howto li {
+  counter-increment: howto;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.howto li::before {
+  content: counter(howto, decimal-leading-zero);
+  font-family: var(--mono);
+  letter-spacing: .04em;
+  color: var(--fg);
+}
+.howto h3 { margin-bottom: .35rem; }
+.sec-lp .frame + .howto { margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* Section headings inside a text column: the feature titles' size */
+.sec-lp .row-text h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -.018em;
+}
+.row-text .kicker + h2,
+.row-text h2 + p { margin-top: .875rem; }
+.row-text p + h3 { margin-top: 1.75rem; }
+.row-text .code + p { margin-top: 1rem; }
+.row-text p + .frame { margin-top: 1rem; }
+
+/* Grid items may shrink below their content (a code line scrolls in its box
+   instead of widening the page) */
+.sec-lp .row > * { min-width: 0; }
+
+/* Beside a long list, the clip starts level with the heading and stays in
+   view while the list is read */
+@media (min-width: 901px) {
+  .sec-lp .row > .media { align-self: start; position: sticky; top: calc(var(--head-h) + 2rem); }
+}
+
+/* Footer: the guides get their own line under the legal one */
+.foot-more { flex-basis: 100%; }
+
+@media (max-width: 900px) {
+  .ledger > li { grid-template-columns: 1fr; row-gap: .4rem; }
+  .ledger-go { justify-self: start; text-align: left; }
+}
+
+/* Phones: the table turns into one block per row, each value labelled */
+@media (max-width: 720px) {
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+  .cmp tr { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .cmp tbody tr:first-child { border-top: 1px solid var(--line); }
+  .cmp tbody th, .cmp td { width: auto; padding: 0; border: 0; }
+  .cmp td { margin-top: .65rem; }
+  .cmp td::before {
+    content: attr(data-col);
+    display: block;
+    color: var(--fg);
+    font-weight: 700;
+    font-size: .9375rem;
+  }
+}
