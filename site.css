@@ -689,6 +689,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .row-split > .row-text:last-child { grid-column: 1 / -1; }
   .row > .row-text { margin-top: 1.75rem; }
   .row-split > .row-text:first-child { margin-top: 0; }
+  /* One column: a feature's kicker, title and text lead and its clip follows,
+     so each clip sits under the words it shows, not above them. */
+  .row > .row-text { order: -1; }
+  .row > .media ~ .row-text { margin-top: 0; }
+  .row > .media { margin-top: 1.75rem; }
 
   .row + .row { margin-top: clamp(3.5rem, 9vw, 5rem); }
 
