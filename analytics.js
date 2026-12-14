@@ -39,6 +39,9 @@
     });
     gtag("js", new Date());
     gtag("config", GA_ID);
+    // A local preview (localhost, a LAN address) queues events but never loads
+    // the tag, so review visits stay out of the live numbers.
+    if (!location.hostname.endsWith("hotspotter.studio")) return;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
@@ -98,5 +101,32 @@
     if (c === "denied") return;
     if (needsConsent()) banner(); else loadGA();
   }
+  // Conversion events, so each page's downloads can be counted (GA4 ties them
+  // to the visit's landing page): a release download, a checkout click, and a
+  // phone's "Send to my computer". They go only where analytics already loaded
+  // (consent given), as beacons, so a click that leaves the page still sends.
+  // No URLs, keys or personal data: just the names and properties below.
+  // Mark download_click and checkout_click as Key events in GA4.
+  function track(name, props) {
+    if (!loaded) return;
+    if (window.gtag) window.gtag("event", name, Object.assign({ transport_type: "beacon" }, props));
+    if (window.posthog && window.posthog.capture) window.posthog.capture(name, props, { transport: "sendBeacon" });
+  }
+  // One delegated listener per page: it reads each link's href at click time,
+  // so installer links the download page refreshes from GitHub count too.
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("a[href], [data-share]");
+    if (!el) return;
+    var placement = el.getAttribute("data-placement") || "other";
+    if (el.hasAttribute("data-share")) return track("send_to_computer", { placement: placement });
+    var href = el.href || "";
+    var dl = href.match(/^https:\/\/github\.com\/soundovision\/hotspotter\/releases\/download\/v?([^/]+)\/[^/?#]+\.(dmg|exe)(?:[?#]|$)/i);
+    if (dl) return track("download_click", { os: dl[2].toLowerCase() === "dmg" ? "mac" : "windows", version: dl[1] });
+    if (/^https:\/\/checkout\.dodopayments\.com\//.test(href)) {
+      var plan = el.getAttribute("data-plan");
+      track("checkout_click", { plan: plan === "unlimited" || plan === "pack" ? plan : "other", placement: placement });
+    }
+  });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

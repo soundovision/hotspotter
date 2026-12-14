@@ -1,7 +1,8 @@
 /*! flame.js | hotspotter.studio: the hero's "hot" catches fire once the page has
- * loaded, then the flames shrink and fade into its CSS glow (.t-hot in site.css).
+ * loaded, and every other "hot" (How it works, step 2) the first time it scrolls
+ * into view; then the flames shrink and fade into its CSS glow (.t-hot in site.css).
  * Glow only, no flames: reduced motion, Save-Data, low-memory devices, a hidden
- * tab, the hero scrolled away, or a device that can't keep the frame rate up
+ * tab, the word off screen, or a device that can't keep the frame rate up
  * (the flames stop and fade at once).
  *
  * The flame renderer (drawFlame and its helpers) is from the "Canvas Fire Button"
@@ -32,9 +33,9 @@
  */
 (() => {
   "use strict";
-  const word = document.querySelector(".hero .t-hot");
+  const words = Array.prototype.slice.call(document.querySelectorAll(".t-hot"));
   const mem = navigator.deviceMemory, net = navigator.connection;
-  if (!word || matchMedia("(prefers-reduced-motion: reduce)").matches || (net && net.saveData) || (mem && mem < 4)) return;
+  if (!words.length || matchMedia("(prefers-reduced-motion: reduce)").matches || (net && net.saveData) || (mem && mem < 4)) return;
 
   const S = Math.sin;
 
@@ -198,22 +199,25 @@
   const IGNITE = 0.35, HOLD = 1.5, FADE = 1.0; // seconds
   const N = 5, PEAK = 0.9, FLARE = 0.4; // flames along the word; their size; the ignition's extra height
 
-  function ignite() {
-    if (document.hidden) return;
-    const h1 = word.closest("h1"), hr = h1.getBoundingClientRect(), wr = word.getBoundingClientRect();
-    if (wr.bottom < 0 || wr.top > innerHeight) return; // the hero isn't on screen
+  // The canvas is placed in the line of text that holds the word (the hero's lede,
+  // a step heading); site.css isolates and positions that element.
+  function ignite(word) {
+    const host = word.closest("h1, h3, p");
+    if (!host || document.hidden) return;
+    const hr = host.getBoundingClientRect(), wr = word.getBoundingClientRect();
+    if (wr.bottom < 0 || wr.top > innerHeight) return; // the word isn't on screen
     const cv = document.createElement("canvas"), ctx = cv.getContext && cv.getContext("2d");
     if (!ctx) return;
 
     // The canvas covers the word, with room above for the flames and beside it for their bloom.
-    // z-index -2 puts it behind the letters (the word is -1 in the h1's isolated stack), so "hot" stays readable.
+    // z-index -2 puts it behind the letters (the word is -1 in its line's isolated stack), so "hot" stays readable.
     const fs = parseFloat(getComputedStyle(word).fontSize), side = fs * 0.9, up = fs * 1.3;
     const W = wr.width + side * 2, H = wr.height + up + fs * 0.3, d = Math.min(2, devicePixelRatio || 1);
     cv.setAttribute("aria-hidden", "true");
     cv.style.cssText = "position:absolute;z-index:-2;pointer-events:none;left:" + (wr.left - hr.left - side) + "px;top:" + (wr.top - hr.top - up) + "px;width:" + W + "px;height:" + H + "px";
     cv.width = Math.round(W * d);
     cv.height = Math.round(H * d);
-    h1.appendChild(cv);
+    host.appendChild(cv);
 
     const s = fs * 0.4 * d, by = (up + wr.height * 0.22 + fs * 0.12) * d;
     let t0 = 0, last = 0, frames = 0, slow = 0, done = false;
@@ -255,8 +259,20 @@
     requestAnimationFrame(frame);
   }
 
-  // After the page has loaded and the headline has risen in.
-  const go = () => setTimeout(ignite, 250);
+  // The hero's word: after the page has loaded and the headline has risen in.
+  // The others: once each, the first time the whole word is in view.
+  const hero = document.querySelector(".hero .t-hot");
+  const later = words.filter((w) => w !== hero);
+  const go = () => {
+    if (hero) setTimeout(() => ignite(hero), 250);
+    if (!later.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(() => ignite(e.target), 150);
+    }), { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+    later.forEach((w) => io.observe(w));
+  };
   if (document.readyState === "complete") go();
   else addEventListener("load", go, { once: true });
 })();
